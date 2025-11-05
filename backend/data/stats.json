@@ -1,0 +1,21 @@
+{
+  "totalUsers": 500,
+  "avgCvScore": 78,
+  "totalAnalyses": 700,
+  "feedbackCount": 320,
+  "paidUsers": 120,
+  "freeUsers": 380,
+  "monthlyAnalysis": [
+    { "month": "Jan", "analyses": 100 },
+    { "month": "Feb", "analyses": 150 },
+    { "month": "Mar", "analyses": 200 },
+    { "month": "Apr", "analyses": 250 }
+  ],
+  "countryUsers": [
+    { "name": "India", "value": 300 },
+    { "name": "US", "value": 90 },
+    { "name": "UK", "value": 50 },
+    { "name": "Canada", "value": 60 }
+  ]
+  }
+

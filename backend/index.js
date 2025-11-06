@@ -12,17 +12,17 @@ app.get("/api/admin/stats", (req, res) => {
     avgCvScore: 78,
     totalAnalyses: 700,
     feedbackCount: 320,
-
+    
     paidUsers: 120,
     freeUsers: 380,
-
+    
     monthlyAnalysis: [
       { month: "Jan", analyses: 100 },
       { month: "Feb", analyses: 150 },
       { month: "Mar", analyses: 200 },
       { month: "Apr", analyses: 250 },
     ],
-
+    
     countryUsers: [
       { name: "India", value: 300 },
       { name: "US", value: 90 },
@@ -45,7 +45,7 @@ app.get("/api/admin/stats", (req, res) => {
 
 app.get("/api/stats", (req, res) => {
   const filePath = path.join(process.cwd(), "data", "stats.json");
-
+  
   fs.readFile(filePath, "utf8", (err, data) => {
     if (err) {
       console.log("error reading stats file", err);
@@ -78,4 +78,7 @@ app.post("/api/login", (req, res) => {
   });
 });
 
-app.listen(5000, () => console.log("Backend running on http://localhost:5000"));
+// app.listen(5000, () => console.log("Backend running on http://localhost:5000"));
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));

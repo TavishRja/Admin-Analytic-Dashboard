@@ -30,7 +30,7 @@ async function connectDb() {
 
 connectDb();
 
-const auth = require("./middleware/auth");
+// const auth = require("./middleware/auth");
 
 app.get("/api/stats", auth, (req, res) => {
   res.json({

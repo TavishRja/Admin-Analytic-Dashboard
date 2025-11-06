@@ -3,6 +3,9 @@ import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
+  const BASE_URL = process.env.REACT_APP_API_URL;
+
+
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [topUsers, setTopUsers] = useState([]);
@@ -13,37 +16,38 @@ export default function Dashboard() {
   }
 
   useEffect(() => {
-    async function loadStats() {
-      try {
-        // send role header to backend auth middleware
-        const res = await fetch("http://localhost:5000/api/admin/stats", {
-          headers: {
-            role: localStorage.getItem("role") || ""
-          }
-        });
-
-        if (res.status === 401) {
-          // backend said not authorized — redirect to login
-          return navigate("/login");
+  async function loadStats() {
+    try {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/admin/stats`, {
+        headers: {
+          role: localStorage.getItem("role") || ""
         }
+      });
 
-        const data = await res.json();
-
-        // top users fetch (single place)
-        const r2 = await fetch("http://localhost:5000/api/top-users", {
-          headers: { role: localStorage.getItem("role") || "" } // optional: protect this too
-        });
-        const tt = await r2.json();
-
-        setTopUsers(tt);
-        setStats(data);
-      } catch (err) {
-        console.error("Error loading stats:", err);
+      if (res.status === 401) {
+        return navigate("/login");
       }
-    }
 
-    loadStats();
-  }, [navigate]);
+      const data = await res.json();
+
+      // top users
+      const r2 = await fetch(`${process.env.REACT_APP_API_URL}/api/admin/stats`, {
+        headers: { role: localStorage.getItem("role") || "" }
+      });
+
+      const usersData = await r2.json(); // <- THIS is new variable
+
+      setTopUsers(usersData);
+      setStats(data);
+
+    } catch (err) {
+      console.error("Error loading stats:", err);
+    }
+  }
+
+  loadStats();
+}, [navigate, BASE_URL]); // <- BASE_URL add here
+
 
   useEffect(() => {
     const role = localStorage.getItem("role");
